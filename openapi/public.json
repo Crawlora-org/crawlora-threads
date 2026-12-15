@@ -1,0 +1,1245 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "threads.Author": {
+      "properties": {
+        "id": {
+          "description": "Threads user ID of the author.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Display name of the author.",
+          "type": "string"
+        },
+        "username": {
+          "description": "Threads username of the author.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "threads.Post": {
+      "properties": {
+        "author": {
+          "$ref": "#/definitions/threads.Author"
+        },
+        "code": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every field the embedded object has that this record does not model, in the upstream shape.",
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "image_urls": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "like_count": {
+          "type": "integer"
+        },
+        "quote_count": {
+          "type": "integer"
+        },
+        "reply_count": {
+          "type": "integer"
+        },
+        "repost_count": {
+          "type": "integer"
+        },
+        "text": {
+          "type": "string"
+        },
+        "topic": {
+          "$ref": "#/definitions/threads.Topic"
+        },
+        "url": {
+          "type": "string"
+        },
+        "video_urls": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "threads.Profile": {
+      "properties": {
+        "avatar_url": {
+          "description": "URL of the profile picture.",
+          "type": "string"
+        },
+        "bio_links": {
+          "description": "Public HTTP(S) URLs listed in the profile biography.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "biography": {
+          "description": "Bio text shown on the profile.",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every field the embedded object has that this record does not model, in the upstream shape.",
+          "type": "object"
+        },
+        "followers_count": {
+          "description": "Number of followers of the profile.",
+          "type": "integer"
+        },
+        "id": {
+          "description": "Public Threads user identifier, when exposed in embedded page data.",
+          "type": "string"
+        },
+        "is_verified": {
+          "description": "Whether Threads marks this public profile as verified.",
+          "type": "boolean"
+        },
+        "name": {
+          "description": "Display name shown on the profile.",
+          "type": "string"
+        },
+        "threads_count": {
+          "description": "Number of threads the profile has posted.",
+          "type": "integer"
+        },
+        "url": {
+          "description": "URL of the profile on Threads.",
+          "type": "string"
+        },
+        "username": {
+          "description": "Threads username of the profile.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "threads.ProfileMediaResult": {
+      "properties": {
+        "has_more": {
+          "description": "Whether Threads reports more public media beyond this page.",
+          "type": "boolean"
+        },
+        "items": {
+          "description": "Public media posts, including image and video attachments when available.",
+          "items": {
+            "$ref": "#/definitions/threads.Thread"
+          },
+          "type": "array"
+        },
+        "pagination_limited": {
+          "description": "True when Threads gates additional media behind login or exposes no supported continuation cursor.",
+          "type": "boolean"
+        },
+        "username": {
+          "description": "Profile whose public Media tab was read.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "threads.ProfilePostsResult": {
+      "properties": {
+        "has_more": {
+          "type": "boolean"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/threads.Thread"
+          },
+          "type": "array"
+        },
+        "next_cursor": {
+          "description": "Cursor to pass to fetch the next page when Threads provides one.",
+          "type": "string"
+        },
+        "pagination_limited": {
+          "description": "True when Threads reports more posts but does not provide a usable cursor.",
+          "type": "boolean"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "threads.ProfileRepliesResult": {
+      "properties": {
+        "has_more": {
+          "description": "Whether Threads reports more public items beyond the first page.",
+          "type": "boolean"
+        },
+        "items": {
+          "description": "Public items exposed on that tab, preserving each item's actual author.",
+          "items": {
+            "$ref": "#/definitions/threads.Thread"
+          },
+          "type": "array"
+        },
+        "pagination_limited": {
+          "description": "True when Threads gates additional items behind login or exposes no supported continuation cursor.",
+          "type": "boolean"
+        },
+        "username": {
+          "description": "Profile whose public Replies tab was read.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "threads.ProfileRepostsResult": {
+      "properties": {
+        "has_more": {
+          "description": "Whether Threads reports more public items beyond the first page.",
+          "type": "boolean"
+        },
+        "items": {
+          "description": "Public posts reposted by the profile, retaining their original authors.",
+          "items": {
+            "$ref": "#/definitions/threads.Thread"
+          },
+          "type": "array"
+        },
+        "pagination_limited": {
+          "description": "True when Threads gates additional items behind login or exposes no supported continuation cursor.",
+          "type": "boolean"
+        },
+        "username": {
+          "description": "Profile whose public Reposts tab was read.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "threads.ProfileTopicsResult": {
+      "properties": {
+        "items": {
+          "description": "Every topic tag exposed on the profile page.",
+          "items": {
+            "$ref": "#/definitions/threads.Topic"
+          },
+          "type": "array"
+        },
+        "username": {
+          "description": "Profile whose public topic tags were read.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "threads.RepliesResult": {
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "has_more": {
+          "description": "Whether Threads reports more replies beyond this page.",
+          "type": "boolean"
+        },
+        "items": {
+          "description": "Replies to the post, each as a thread.",
+          "items": {
+            "$ref": "#/definitions/threads.Thread"
+          },
+          "type": "array"
+        },
+        "next_cursor": {
+          "description": "Cursor to pass to fetch the next page of replies.",
+          "type": "string"
+        },
+        "pagination_limited": {
+          "description": "True when more replies exist but Threads gives no usable cursor to fetch them.",
+          "type": "boolean"
+        },
+        "username": {
+          "description": "Username of the post's author.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "threads.SearchResult": {
+      "properties": {
+        "has_more": {
+          "description": "Whether more results are available after this page.",
+          "type": "boolean"
+        },
+        "items": {
+          "description": "Threads matching the search, one entry per post.",
+          "items": {
+            "$ref": "#/definitions/threads.Thread"
+          },
+          "type": "array"
+        },
+        "next_cursor": {
+          "description": "Cursor to pass to fetch the next page of results.",
+          "type": "string"
+        },
+        "pagination_limited": {
+          "description": "True when Threads gates further results behind login or provides no supported continuation.",
+          "type": "boolean"
+        },
+        "query": {
+          "description": "Search query that was run.",
+          "type": "string"
+        },
+        "requested_sort": {
+          "description": "Requested ordering when Threads returned a different ordering.",
+          "type": "string"
+        },
+        "sort": {
+          "description": "Result ordering selected for the search.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "threads.Thread": {
+      "properties": {
+        "author": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/threads.Author"
+            }
+          ],
+          "description": "Account that posted the thread."
+        },
+        "code": {
+          "type": "string"
+        },
+        "created_at": {
+          "description": "Time the thread was posted, in UTC (RFC 3339).",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every field the embedded object has that this record does not model, in the upstream shape.",
+          "type": "object"
+        },
+        "id": {
+          "description": "Threads post ID.",
+          "type": "string"
+        },
+        "image_urls": {
+          "description": "URLs of the images attached to the thread.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "is_reply": {
+          "description": "Whether the thread is a reply to another thread.",
+          "type": "boolean"
+        },
+        "like_count": {
+          "description": "Number of likes on the thread.",
+          "type": "integer"
+        },
+        "quote_count": {
+          "description": "Number of times the thread was quoted.",
+          "type": "integer"
+        },
+        "reply_count": {
+          "description": "Number of replies to the thread.",
+          "type": "integer"
+        },
+        "reply_to": {
+          "description": "Username of the account this thread replies to.",
+          "type": "string"
+        },
+        "repost_count": {
+          "description": "Number of times the thread was reposted.",
+          "type": "integer"
+        },
+        "text": {
+          "description": "Text of the thread.",
+          "type": "string"
+        },
+        "topic": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/threads.Topic"
+            }
+          ],
+          "description": "Public topic/community tag attached to the thread, when present."
+        },
+        "url": {
+          "description": "URL of the thread on Threads.",
+          "type": "string"
+        },
+        "video_urls": {
+          "description": "URLs of the videos attached to the thread.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "threads.Topic": {
+      "properties": {
+        "community_emoji": {
+          "description": "Community reaction emoji, when present on a post tag.",
+          "type": "string"
+        },
+        "community_favicon_url": {
+          "description": "Community icon URL, when present.",
+          "type": "string"
+        },
+        "display_name": {
+          "description": "Topic label shown in Threads.",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every field the embedded object has that this record does not model, in the upstream shape.",
+          "type": "object"
+        },
+        "id": {
+          "description": "Numeric Threads topic tag identifier.",
+          "type": "string"
+        },
+        "is_community": {
+          "description": "Whether Threads identifies this topic as a community.",
+          "type": "boolean"
+        },
+        "name": {
+          "description": "Canonical topic query returned on profile topic lists.",
+          "type": "string"
+        },
+        "search_query": {
+          "description": "Query to pair with ID when calling the topic search endpoint.",
+          "type": "string"
+        },
+        "tag_cluster_name": {
+          "description": "Topic cluster or category label, when present.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "threads.TopicSearchResult": {
+      "properties": {
+        "has_more": {
+          "description": "Whether Threads reports another page.",
+          "type": "boolean"
+        },
+        "items": {
+          "description": "Public threads matching the topic tag.",
+          "items": {
+            "$ref": "#/definitions/threads.Thread"
+          },
+          "type": "array"
+        },
+        "pagination_limited": {
+          "description": "True when Threads gates further results behind login or provides no supported continuation.",
+          "type": "boolean"
+        },
+        "query": {
+          "description": "Search query used by the topic tag.",
+          "type": "string"
+        },
+        "topic_id": {
+          "description": "Numeric Threads topic tag identifier.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "threads.postResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/threads.Post"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "threads.profileMediaResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/threads.ProfileMediaResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "threads.profilePostsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/threads.ProfilePostsResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "threads.profileRepliesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/threads.ProfileRepliesResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "threads.profileRepostsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/threads.ProfileRepostsResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "threads.profileResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/threads.Profile"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "threads.profileTopicsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/threads.ProfileTopicsResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "threads.repliesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/threads.RepliesResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "threads.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/threads.SearchResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "threads.topicSearchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/threads.TopicSearchResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/threads/post/{username}/{code}": {
+      "get": {
+        "description": "Returns one public Threads post by `username` (with or without a leading `@`) and the post `code` from its URL. The response includes the text, canonical URL, preview image, and author, plus post ID, timestamp, engagement counts, media, and topic when available. An unavailable post returns 404. The post's `extras` object returns every other embedded field in the upstream shape.",
+        "operationId": "threads-post",
+        "parameters": [
+          {
+            "description": "Threads username",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "zuck"
+          },
+          {
+            "description": "Threads post code",
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "type": "string",
+            "x-example": "DakyAavlKLZ"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Wrapped post payload",
+            "schema": {
+              "$ref": "#/definitions/threads.postResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Invalid username or post code",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Post not found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Upstream error or parser drift",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Retrieve a public Threads post",
+        "tags": [
+          "threads"
+        ]
+      }
+    },
+    "/threads/post/{username}/{code}/replies": {
+      "get": {
+        "description": "Returns the public replies currently exposed to logged-out visitors. The response identifies when Threads reports additional replies but withholds a usable continuation cursor. Each item's `extras` object returns every other field Threads embeds for the post in the upstream shape (media type, every image and video candidate, accessibility caption, author profile fields such as picture and verification, caption details, link previews, text fragments, share info and the rest of the topic tag); a key the typed item models is never repeated.",
+        "operationId": "threads-post-replies",
+        "parameters": [
+          {
+            "description": "Threads username",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "zuck"
+          },
+          {
+            "description": "Threads post code",
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "type": "string",
+            "x-example": "DakyAavlKLZ"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Wrapped replies payload",
+            "schema": {
+              "$ref": "#/definitions/threads.repliesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Invalid username or post code",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Post not found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Upstream error or parser drift",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Retrieve public replies to a Threads post",
+        "tags": [
+          "threads"
+        ]
+      }
+    },
+    "/threads/profile/{username}": {
+      "get": {
+        "description": "Returns a public Threads profile by `username` (with or without a leading `@`): name, profile URL, biography, avatar URL, `followers_count` and `threads_count`. Counts are derived from the compact figures shown on the profile page. The profile ID, verification state, and bio links are included when available. An unavailable profile returns 404. The `extras` object returns every other field of the matching embedded profile object (exact follower count, picture versions, biography entities and more) when one is present.",
+        "operationId": "threads-profile",
+        "parameters": [
+          {
+            "description": "Threads username",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "zuck"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Wrapped profile payload",
+            "schema": {
+              "$ref": "#/definitions/threads.profileResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Invalid username",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Profile not found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Upstream error or parser drift",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Retrieve a public Threads profile",
+        "tags": [
+          "threads"
+        ]
+      }
+    },
+    "/threads/profile/{username}/media": {
+      "get": {
+        "description": "Returns the first public page shown on a profile's Media tab. Items include image and video URLs, including carousel attachments, plus post and topic metadata. The logged-out page exposes no continuation cursor or media-type filter; `pagination_limited` reports when additional results are gated by login or lack a supported cursor. Each item's `extras` object returns every other field Threads embeds for the post in the upstream shape (media type, every image and video candidate, accessibility caption, author profile fields such as picture and verification, caption details, link previews, text fragments, share info and the rest of the topic tag); a key the typed item models is never repeated.",
+        "operationId": "threads-profile-media",
+        "parameters": [
+          {
+            "description": "Threads username",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "zuck"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Wrapped profile media payload",
+            "schema": {
+              "$ref": "#/definitions/threads.profileMediaResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Invalid username",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Profile not found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Upstream error or parser drift",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Retrieve public media posts from a Threads profile",
+        "tags": [
+          "threads"
+        ]
+      }
+    },
+    "/threads/profile/{username}/posts": {
+      "get": {
+        "description": "Lists public posts from the profile's Threads tab by `username`. Each item has its code, URL, text, creation time, image and video URLs, like, reply, repost and quote counts, reply flag and author. When `has_more` is true, pass `next_cursor` unchanged as `cursor` to fetch the next page; `pagination_limited` is true if Threads withholds a usable cursor. Each item's `extras` object returns every other field Threads embeds for the post in the upstream shape (media type, every image and video candidate, accessibility caption, author profile fields such as picture and verification, caption details, link previews, text fragments, share info and the rest of the topic tag); a key the typed item models is never repeated.",
+        "operationId": "threads-profile-posts",
+        "parameters": [
+          {
+            "description": "Threads username",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "zuck"
+          },
+          {
+            "description": "Opaque cursor returned by the previous response",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Wrapped profile posts payload",
+            "schema": {
+              "$ref": "#/definitions/threads.profilePostsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Invalid username or cursor",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Profile not found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Upstream error or parser drift",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Retrieve public posts from a Threads profile",
+        "tags": [
+          "threads"
+        ]
+      }
+    },
+    "/threads/profile/{username}/replies": {
+      "get": {
+        "description": "Returns the first public page shown on a profile's Replies tab. Each item preserves its actual author and public reply metadata. The logged-out page has no continuation cursor; `pagination_limited` is true when Threads reports more items without a cursor or shows a login wall for additional items. Each item's `extras` object returns every other field Threads embeds for the post in the upstream shape (media type, every image and video candidate, accessibility caption, author profile fields such as picture and verification, caption details, link previews, text fragments, share info and the rest of the topic tag); a key the typed item models is never repeated.",
+        "operationId": "threads-profile-replies",
+        "parameters": [
+          {
+            "description": "Threads username",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "zuck"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Wrapped profile replies payload",
+            "schema": {
+              "$ref": "#/definitions/threads.profileRepliesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Invalid username",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Profile not found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Upstream error or parser drift",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Retrieve public items from a Threads profile's Replies tab",
+        "tags": [
+          "threads"
+        ]
+      }
+    },
+    "/threads/profile/{username}/reposts": {
+      "get": {
+        "description": "Returns the first public page shown on a profile's Reposts tab. Each item preserves the original post author and metadata. `pagination_limited` is true when Threads gates more items behind login or reports more items without a supported cursor. Each item's `extras` object returns every other field Threads embeds for the post in the upstream shape (media type, every image and video candidate, accessibility caption, author profile fields such as picture and verification, caption details, link previews, text fragments, share info and the rest of the topic tag); a key the typed item models is never repeated.",
+        "operationId": "threads-profile-reposts",
+        "parameters": [
+          {
+            "description": "Threads username",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "zuck"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Wrapped profile reposts payload",
+            "schema": {
+              "$ref": "#/definitions/threads.profileRepostsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Invalid username",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Profile not found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Upstream error or parser drift",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Retrieve public posts reposted by a Threads profile",
+        "tags": [
+          "threads"
+        ]
+      }
+    },
+    "/threads/profile/{username}/topics": {
+      "get": {
+        "description": "Returns every topic tag listed on a public profile, including the numeric tag id and canonical `name` to pass as `q` to `/threads/search/topics`. Community topics include their community metadata. Each topic's `extras` object returns the other fields of the topic node.",
+        "operationId": "threads-profile-topics",
+        "parameters": [
+          {
+            "description": "Threads username",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "zuck"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Wrapped profile topics payload",
+            "schema": {
+              "$ref": "#/definitions/threads.profileTopicsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Invalid username",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Profile not found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Upstream error or parser drift",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover public topic tags on a Threads profile",
+        "tags": [
+          "threads"
+        ]
+      }
+    },
+    "/threads/search": {
+      "get": {
+        "description": "Returns the first public page of Threads search results for a query. Request `top` or `recent`. The response reports `sort: top` and `requested_sort: recent` when Threads redirects a Recent request to its default search page. `pagination_limited` marks the login wall for more results. Each item's `extras` object returns every other field Threads embeds for the post in the upstream shape (media type, every image and video candidate, accessibility caption, author profile fields such as picture and verification, caption details, link previews, text fragments, share info and the rest of the topic tag); a key the typed item models is never repeated.",
+        "operationId": "threads-search",
+        "parameters": [
+          {
+            "description": "Search query (1-100 characters)",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "openai"
+          },
+          {
+            "description": "Result order; defaults to top",
+            "enum": [
+              "top",
+              "recent"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Wrapped search payload",
+            "schema": {
+              "$ref": "#/definitions/threads.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Invalid query or sort",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Upstream error or parser drift",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search public Threads posts",
+        "tags": [
+          "threads"
+        ]
+      }
+    },
+    "/threads/search/topics": {
+      "get": {
+        "description": "Returns the public first page of posts for a topic tag. Discover the required `tag_id` and its canonical query `name` from `/threads/profile/{username}/topics` or a post's `topic` metadata. Topic results have no logged-out continuation cursor; `pagination_limited` marks the login wall for more results. Each item's `extras` object returns every other field Threads embeds for the post in the upstream shape (media type, every image and video candidate, accessibility caption, author profile fields such as picture and verification, caption details, link previews, text fragments, share info and the rest of the topic tag); a key the typed item models is never repeated.",
+        "operationId": "threads-topic-search",
+        "parameters": [
+          {
+            "description": "Canonical topic query from a profile topic's `name` or a post topic's `search_query`",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "aithreads"
+          },
+          {
+            "description": "Numeric Threads topic tag id",
+            "in": "query",
+            "name": "tag_id",
+            "required": true,
+            "type": "string",
+            "x-example": "18399895213044171"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Wrapped topic search payload",
+            "schema": {
+              "$ref": "#/definitions/threads.topicSearchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Invalid query or topic id",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Upstream error or parser drift",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search posts for a public Threads topic tag",
+        "tags": [
+          "threads"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "threads"
+    }
+  ]
+}
