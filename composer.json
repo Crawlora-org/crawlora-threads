@@ -1,0 +1,44 @@
+{
+  "name": "crawlora/threads",
+  "description": "PHP client for Crawlora's hosted Threads API. Access public post details, replies, profiles and activity, and post and topic search.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "threads",
+    "threads-api",
+    "threads-scraper",
+    "threads-data",
+    "threads-public-post-details",
+    "threads-replies",
+    "threads-profiles-activity",
+    "threads-post-topic-search"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Threads\\": "php/src/Crawlora/Threads/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Threads\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=threads-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-threads",
+    "docs": "https://github.com/Crawlora-org/crawlora-threads/blob/main/php/README.md"
+  }
+}

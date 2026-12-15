@@ -1,0 +1,373 @@
+{
+  "platform": "threads",
+  "operationCount": 10,
+  "operationIds": [
+    "threads-post",
+    "threads-post-replies",
+    "threads-profile",
+    "threads-profile-media",
+    "threads-profile-posts",
+    "threads-profile-replies",
+    "threads-profile-reposts",
+    "threads-profile-topics",
+    "threads-search",
+    "threads-topic-search"
+  ],
+  "methods": {
+    "post": "threads-post",
+    "post_replies": "threads-post-replies",
+    "profile": "threads-profile",
+    "profile_media": "threads-profile-media",
+    "profile_posts": "threads-profile-posts",
+    "profile_replies": "threads-profile-replies",
+    "profile_reposts": "threads-profile-reposts",
+    "profile_topics": "threads-profile-topics",
+    "search": "threads-search",
+    "topic_search": "threads-topic-search"
+  },
+  "operations": {
+    "threads-post": {
+      "id": "threads-post",
+      "method": "GET",
+      "path": "/threads/post/{username}/{code}",
+      "pathParams": [
+        "username",
+        "code"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Threads username",
+          "in": "path",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "zuck"
+        },
+        {
+          "description": "Threads post code",
+          "in": "path",
+          "name": "code",
+          "required": true,
+          "type": "string",
+          "x-example": "DakyAavlKLZ"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "threads-post-replies": {
+      "id": "threads-post-replies",
+      "method": "GET",
+      "path": "/threads/post/{username}/{code}/replies",
+      "pathParams": [
+        "username",
+        "code"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Threads username",
+          "in": "path",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "zuck"
+        },
+        {
+          "description": "Threads post code",
+          "in": "path",
+          "name": "code",
+          "required": true,
+          "type": "string",
+          "x-example": "DakyAavlKLZ"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "threads-profile": {
+      "id": "threads-profile",
+      "method": "GET",
+      "path": "/threads/profile/{username}",
+      "pathParams": [
+        "username"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Threads username",
+          "in": "path",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "zuck"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "threads-profile-media": {
+      "id": "threads-profile-media",
+      "method": "GET",
+      "path": "/threads/profile/{username}/media",
+      "pathParams": [
+        "username"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Threads username",
+          "in": "path",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "zuck"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "threads-profile-posts": {
+      "id": "threads-profile-posts",
+      "method": "GET",
+      "path": "/threads/profile/{username}/posts",
+      "pathParams": [
+        "username"
+      ],
+      "queryParams": [
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Threads username",
+          "in": "path",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "zuck"
+        },
+        {
+          "description": "Opaque cursor returned by the previous response",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "threads-profile-replies": {
+      "id": "threads-profile-replies",
+      "method": "GET",
+      "path": "/threads/profile/{username}/replies",
+      "pathParams": [
+        "username"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Threads username",
+          "in": "path",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "zuck"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "threads-profile-reposts": {
+      "id": "threads-profile-reposts",
+      "method": "GET",
+      "path": "/threads/profile/{username}/reposts",
+      "pathParams": [
+        "username"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Threads username",
+          "in": "path",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "zuck"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "threads-profile-topics": {
+      "id": "threads-profile-topics",
+      "method": "GET",
+      "path": "/threads/profile/{username}/topics",
+      "pathParams": [
+        "username"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Threads username",
+          "in": "path",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "zuck"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "threads-search": {
+      "id": "threads-search",
+      "method": "GET",
+      "path": "/threads/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "top",
+            "recent"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search query (1-100 characters)",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "openai"
+        },
+        {
+          "description": "Result order; defaults to top",
+          "enum": [
+            "top",
+            "recent"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "threads-topic-search": {
+      "id": "threads-topic-search",
+      "method": "GET",
+      "path": "/threads/search/topics",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "tag_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Canonical topic query from a profile topic's `name` or a post topic's `search_query`",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "aithreads"
+        },
+        {
+          "description": "Numeric Threads topic tag id",
+          "in": "query",
+          "name": "tag_id",
+          "required": true,
+          "type": "string",
+          "x-example": "18399895213044171"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
